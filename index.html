@@ -485,20 +485,20 @@ addEventListener('mousemove',()=>{if(Date.now()-lastAct>5000)touchAct()},{passiv
 setInterval(()=>{if(cfg.in&&Date.now()-lastAct>IDLE_MS){logout('Log keluar automatik kerana tiada aktiviti selama 5 minit.'+(queue.length?' Data belum dihantar kekal disimpan.':''))}},10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.in&&Date.now()-lastAct>IDLE_MS)logout('Log keluar automatik kerana tiada aktiviti selama 5 minit.')});
 /* ---------- Staf: tugasan aduan ---------- */
-let tugas=store.get(K.tg,[]);
+let tugas=store.get(K.tg,[]),tgShowDone=false;
 function renderTugas(){
-  const pend=tugas.filter(t=>t.status==='Dihantar'),done=tugas.filter(t=>t.status==='Selesai').slice(0,5);
+  const pend=tugas.filter(t=>t.status==='Dihantar'),dn=tugas.filter(t=>t.status==='Selesai'),done=tgShowDone?dn.slice(0,20):[];
   $('tgCard').classList.toggle('hide',!tugas.length);$('tgN').textContent=pend.length?String(pend.length):'';
   const tm=t=>new Date(t).toLocaleString('ms-MY',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   $('tgList').innerHTML=pend.concat(done).map(t=>t.status==='Dihantar'
    ?`<div class="tg"><div style="display:flex;justify-content:space-between;align-items:center"><b class="ref" style="color:#b91c1c">#${esc(t.ref)}</b><span class="chip off">Belum selesai</span></div><div style="margin-top:4px"><b>${esc(t.aset)}</b></div><div style="font-size:13px">${esc(t.aduan)}</div><div style="margin-top:6px;padding:8px;background:#fff;border-radius:10px;font-size:14px"><b>Arahan:</b> ${esc(t.note)}</div><div class="hint" style="margin:6px 0 0">Pengadu: ${esc(t.nama)} · ${esc(t.tel)} · dihantar ${esc(tm(t.tsHantar))}</div><button class="btn grn" data-id="${esc(t.id)}" data-ref="${esc(t.ref)}">✔ Selesai</button></div>`
-   :`<div class="tg done"><div style="display:flex;justify-content:space-between;align-items:center"><b class="ref" style="color:#15803d">#${esc(t.ref)}</b><span class="chip ok">Selesai</span></div><div><b>${esc(t.aset)}</b></div><div class="hint" style="margin:2px 0 0">${esc(t.note)} · selesai ${esc(tm(t.tsSelesai))}</div></div>`).join('');
+   :`<div class="tg done"><div style="display:flex;justify-content:space-between;align-items:center"><b class="ref" style="color:#15803d">#${esc(t.ref)}</b><span class="chip ok">Selesai</span></div><div><b>${esc(t.aset)}</b></div><div class="hint" style="margin:2px 0 0">${esc(t.note)} · selesai ${esc(tm(t.tsSelesai))}</div></div>`).join('')+(pend.length?'':'<div class="empty">✔ Tiada tugasan yang belum selesai.</div>')+(dn.length?`<button type="button" class="btn sec" data-sd="1">${tgShowDone?'Sembunyikan tugasan selesai':'✔ Semak tugasan selesai ('+dn.length+')'}</button>`:'');
 }
 function setTugas(L,quiet){
   const before=tugas.filter(t=>t.status==='Dihantar').map(t=>t.id);tugas=L||[];store.set(K.tg,tugas);renderTugas();
   const fresh=tugas.filter(t=>t.status==='Dihantar'&&!before.includes(t.id));if(fresh.length&&!quiet)toast('Tugasan aduan baharu: #'+fresh.map(t=>t.ref).join(', #'));
 }
-$('tgList').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;
+$('tgList').onclick=async e=>{const sd=e.target.closest('button[data-sd]');if(sd){tgShowDone=!tgShowDone;renderTugas();return}const b=e.target.closest('button[data-id]');if(!b)return;
   if(!navigator.onLine)return toast('Perlukan internet untuk menandakan selesai');
   if(!confirm('Tandakan aduan #'+b.dataset.ref+' sebagai SELESAI?'))return;
   b.disabled=true;
