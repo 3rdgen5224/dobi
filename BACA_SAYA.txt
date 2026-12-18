@@ -1,0 +1,23 @@
+PAKEJ APP DOBI KMS (GitHub Pages)
+================================
+Fail dalam folder ini (semua WAJIB dimuat naik ke GitHub, ke repo yang sama, di peringkat atas):
+  index.html, config.js, manifest.webmanifest, sw.js,
+  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+
+LANGKAH (sekali sahaja)
+1. GitHub > repo anda (cth: Dobi) > Add file > Upload files. Seret SEMUA fail di atas. Commit changes.
+2. Settings > Pages > Branch: main, folder: / (root) > Save. Tunggu 1-2 minit.
+3. Alamat app: https://NAMA-ANDA.github.io/NAMA-REPO/   (cth: https://3rdgen5224.github.io/Dobi/)
+4. Letak URL Google Sheet (Web App): buka app > log masuk Admin > tab Admin > Tetapan Admin >
+   tekan "config.js (untuk GitHub)". Muat naik fail config.js itu ke GitHub (ganti yang lama).
+   Selepas itu semua staf hanya perlu buka pautan; tiada URL perlu ditampal.
+   (Tanpa langkah 4, app masih berfungsi: Admin tampal URL pada telefon masing-masing.)
+
+PASANG DI TELEFON (ikon logo koperasi)
+  Android (Chrome): tekan butang "Pasang app di telefon", atau menu (3 titik) > Pasang aplikasi / Tambah ke skrin utama.
+  iPhone (Safari): butang Kongsi > Tambah ke Skrin Utama.
+
+KEMAS KINI APP DI MASA HADAPAN
+  Muat naik index.html baharu sahaja (ganti yang lama). Jangan ganti config.js melainkan URL berubah.
+  Jika ikon lama masih keluar, buang shortcut lama dan pasang semula.
+NOTA: pautan GitHub Pages ialah halaman awam, tetapi data hanya boleh diakses selepas log masuk dengan ID/kata laluan.
