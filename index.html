@@ -1795,11 +1795,9 @@ async function docCanvas(d){
   x.font=F(26,true);x.fillText('Terms and conditions',M,y);x.fillRect(M,y+6,x.measureText('Terms and conditions').width,2);
   x.font=F(23,false);y+=14;wrap(d.jenis==='Sebut Harga'?C.qtTerms:C.terms,W-2*M).forEach(l=>{y+=32;x.fillText(l,M,y)});
   if(d.jenis!=='Cash Bill'&&d.jenis!=='Sebut Harga'){
-    y+=50;let fs=23,bl=null;if(C.bankLogo){try{bl=await loadImg(BANK_LOGO)}catch(e){}}
-    const t1='Payments can be made to :  '+C.bank+'  '+C.acc,lh=44,lw=bl?bl.naturalWidth*lh/bl.naturalHeight:0;
-    while(fs>14){x.font=F(fs,false);if(x.measureText(t1).width+(bl?lw+20:0)<=W-2*M)break;fs--}
-    x.font=F(fs,false);x.fillText(t1,M,y);const tw=x.measureText(t1).width;
-    if(bl)x.drawImage(bl,M+tw+20,y-lh+10,lw,lh);
+    y+=50;x.font=F(23,false);x.fillText('Payments can be made to :',M,y);
+    y+=34;x.font=F(24,true);x.fillText(C.bank,M,y);y+=34;x.fillText(C.acc,M,y);
+    if(C.bankLogo){try{const bl=await loadImg(BANK_LOGO),lh=50;x.drawImage(bl,M,y+14,bl.naturalWidth*lh/bl.naturalHeight,lh)}catch(e){}}
   }
   /* tandatangan */
   const sy=H-250;x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.moveTo(M,sy);x.lineTo(M+400,sy);x.stroke();
@@ -2026,15 +2024,17 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))window.addEv
 (function(){
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
   let ev=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  const b=document.createElement('button');b.type='button';b.textContent=(typeof tr==='function'?tr('📲 Pasang app di telefon'):'📲 Pasang app di telefon');
-  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;background:#13359a;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:700 15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none';
+  const LBL=typeof tr==='function'?tr('📲 Pasang app di telefon'):'📲 Pasang app di telefon';
+  const b=document.createElement('button');b.type='button';b.textContent='📲';b.title=LBL;b.setAttribute('aria-label',LBL);
+  b.style.cssText='position:fixed;top:10px;right:10px;z-index:9999;width:38px;height:38px;padding:0;background:#fff;color:#13359a;border:2px solid #13359a;border-radius:50%;font:20px/1 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3);display:none;cursor:pointer';
+  const place=()=>{let L=1e9,T=10,H=38;['st','gear','out'].forEach(i=>{const e=document.getElementById(i);if(e&&e.offsetParent){const r=e.getBoundingClientRect();if(r.width&&r.left<L){L=r.left;T=r.top+(r.height-38)/2}}});
+    b.style.right=(L<1e9?Math.max(4,innerWidth-L+8):10)+'px';b.style.top=Math.max(4,T)+'px'};
+  setInterval(place,700);addEventListener('resize',place);place();
   document.body.appendChild(b);
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.style.display='block'});
   addEventListener('appinstalled',()=>{b.style.display='none'});
   if(ios)b.style.display='block';
   b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.style.display='none'}else alert(typeof tr==='function'?tr('iPhone: tekan butang Kongsi (kotak dengan anak panah) dalam Safari, kemudian pilih "Tambah ke Skrin Utama".'):'iPhone: tekan butang Kongsi (kotak dengan anak panah) dalam Safari, kemudian pilih "Tambah ke Skrin Utama".')};
-  setTimeout(()=>{b.style.opacity='.95'},0);
-  setTimeout(()=>{if(!ev&&!ios)b.style.display='none'},15000);
 })();
 </script>
 </body>
