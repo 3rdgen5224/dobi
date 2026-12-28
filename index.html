@@ -116,6 +116,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.5px}
 .t tr.tt td{font-weight:700;border-top:2px solid var(--bd);background:#f8fafc}
 .t th.jm,.t td.jm{background:#eef2ff;color:var(--g);font-weight:700;font-size:14px}.t tr.tt td{font-size:14px}.t tr.tt td.jm{font-size:16px;background:#dbe5ff}
 .ybig{float:right;font-size:20px;font-weight:800;color:var(--g)}
+@media(max-width:560px){#cYear{padding:12px 10px}#yTtl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12.5px;margin-bottom:8px}#yTtl .ybig{float:none;font-size:15px;white-space:nowrap}#cYear .tw{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}#yTbl{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}#yTbl td small{font-size:inherit}#yTbl th,#yTbl td{padding:8px 9px;font-size:12px;text-align:right;white-space:nowrap}#yTbl th:first-child,#yTbl td:first-child{text-align:left;position:sticky;left:0;z-index:1;background:#fff;padding-left:4px}#yTbl tr.tt td{font-size:12.5px;background:#f1f5f9}#yTbl td.jm,#yTbl th.jm{font-size:12.5px}}
 .nav{display:flex;align-items:center;gap:8px;margin:2px 0 12px}.nav b{flex:1;text-align:center;font-size:14px;cursor:pointer}
 .ib.l[disabled]{opacity:.35}
 .hide{display:none!important}
@@ -1026,10 +1027,11 @@ function rRing(){
   const g={};SRC.k.forEach(r=>{const x=g[r.name]||(g[r.name]={v:0,c:0});x.v+=r.tunai+r.kupon;x.c++});
   const gs=Object.entries(g).sort((a,b)=>b[1].v-a[1].v),gm=gs.length?gs[0][1].v||1:1;
   $('aStaf').innerHTML=gs.length?gs.map(([k,x])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${esc(k)} <small style="color:var(--mu)">· ${x.c} rekod</small></span><b>${rm(x.v)}</b></div><div class="bar"><i style="width:${Math.max(3,x.v/gm*100)}%"></i></div></div>`).join(''):'<div class="empty">Tiada data bulan ini</div>';
+  const F2=x=>{const s=fmt(x),i=s.lastIndexOf('.');return i<0?s:s.slice(0,i)+'<small>'+s.slice(i)+'</small>'};
   let T={tunai:0,kupon:0,jum:0,dryer:0,lain:0,bel:0,untung:0},h='<tr><th>Bulan</th><th>Tunai</th><th>Kupon</th><th class="jm">Jumlah</th><th>Dryer</th><th>Lain</th><th>Belanja</th><th>Untung</th></tr>';
   for(let i=1;i<=12;i++){const q=monthData(y+'-'+pad(i));['tunai','kupon','jum','dryer','lain','bel','untung'].forEach(k=>T[k]+=q[k]);
-    h+=`<tr><td>${MON[i-1]}</td><td>${fmt(q.tunai)}</td><td>${fmt(q.kupon)}</td><td class="jm">${fmt(q.jum)}</td><td>${fmt(q.dryer)}</td><td>${fmt(q.lain)}</td><td>${fmt(q.bel)}</td><td class="${cls(q.untung)}">${fmt(q.untung)}</td></tr>`}
-  h+=`<tr class="tt"><td>JUMLAH</td><td>${fmt(T.tunai)}</td><td>${fmt(T.kupon)}</td><td class="jm">${fmt(T.jum)}</td><td>${fmt(T.dryer)}</td><td>${fmt(T.lain)}</td><td>${fmt(T.bel)}</td><td class="${cls(T.untung)}">${fmt(T.untung)}</td></tr>`;
+    h+=`<tr><td>${MON[i-1]}</td><td>${F2(q.tunai)}</td><td>${F2(q.kupon)}</td><td class="jm">${F2(q.jum)}</td><td>${F2(q.dryer)}</td><td>${F2(q.lain)}</td><td>${F2(q.bel)}</td><td class="${cls(q.untung)}">${F2(q.untung)}</td></tr>`}
+  h+=`<tr class="tt"><td>JUMLAH</td><td>${F2(T.tunai)}</td><td>${F2(T.kupon)}</td><td class="jm">${F2(T.jum)}</td><td>${F2(T.dryer)}</td><td>${F2(T.lain)}</td><td>${F2(T.bel)}</td><td class="${cls(T.untung)}">${F2(T.untung)}</td></tr>`;
   $('yTbl').innerHTML=h;
   $('yTtl').innerHTML='Ringkasan Tahunan '+y+' (RM)<span class="ybig">'+rm(T.jum)+'</span>';
 }
